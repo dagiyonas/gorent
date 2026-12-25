@@ -10,7 +10,9 @@ import '../../navigation/app_bottom_navigation.dart';
 import '../../navigation/app_routes.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.featuredCars = sampleCars});
+
+  final List<Car> featuredCars;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +43,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             AppButton(label: 'Search cars', icon: Icons.search, onPressed: () => Navigator.pushNamed(context, AppRoutes.browse)),
             const SizedBox(height: AppSpacing.sm),
-            AppButton(label: 'Become an owner', secondary: true, icon: Icons.key_outlined, onPressed: () => Navigator.pushNamed(context, AppRoutes.register)),
+            AppButton(label: 'Become an owner', secondary: true, icon: Icons.key_outlined, onPressed: () => Navigator.pushNamed(context, AppRoutes.register, arguments: true)),
             const SizedBox(height: AppSpacing.lg),
             _FeaturedPreview(),
             const SizedBox(height: AppSpacing.xl),
@@ -55,10 +57,10 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
             SectionHeading(title: 'Featured cars', action: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.browse), child: const Text('See all'))),
             const SizedBox(height: AppSpacing.sm),
-            if (sampleCars.isEmpty)
-              const EmptyState(title: 'No featured cars yet', message: 'Check back soon or browse all available cars.', actionLabel: 'Browse cars')
+            if (featuredCars.isEmpty)
+              EmptyState(title: 'No featured cars yet', message: 'Check back soon or browse all available cars.', actionLabel: 'Browse cars', onAction: () => Navigator.pushNamed(context, AppRoutes.browse))
             else
-              ...sampleCars.take(3).map((car) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm), child: CarCard(car: car, onTap: () => Navigator.pushNamed(context, AppRoutes.carDetails)))),
+              ...featuredCars.take(3).map((car) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm), child: CarCard(car: car, onTap: () => Navigator.pushNamed(context, AppRoutes.carDetails)))),
             const SizedBox(height: AppSpacing.sm),
             Text('Daily pricing is shown upfront. Final rates are set by each local owner.', style: Theme.of(context).textTheme.bodySmall),
           ],

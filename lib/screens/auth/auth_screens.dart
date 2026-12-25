@@ -50,14 +50,15 @@ class _LoginScreenState extends State<LoginScreen> {
       if (_error != null) _AuthError(message: _error!),
       AppButton(label: 'Login', onPressed: _loading ? null : _submit),
       const SizedBox(height: AppSpacing.md),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.register), child: const Text('New to GoRent? Create an account'))),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.home), child: const Text('Back to home'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushReplacementNamed(context, AppRoutes.register), child: const Text('New to GoRent? Create an account'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false), child: const Text('Back to home'))),
     ]))),
   );
 }
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  const RegisterScreen({super.key, this.initialOwner = false});
+  final bool initialOwner;
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
@@ -72,6 +73,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _loading = false;
   String? _role;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialOwner) _role = 'Owner';
+  }
 
   @override
   void dispose() { _name.dispose(); _email.dispose(); _password.dispose(); _confirm.dispose(); super.dispose(); }
@@ -113,8 +120,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (_error != null) _AuthError(message: _error!),
       AppButton(label: 'Register', onPressed: _loading ? null : _submit),
       const SizedBox(height: AppSpacing.md),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.login), child: const Text('Already have an account? Login'))),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.home), child: const Text('Back to home'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushReplacementNamed(context, AppRoutes.login), child: const Text('Already have an account? Login'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false), child: const Text('Back to home'))),
     ]))),
   );
 }
