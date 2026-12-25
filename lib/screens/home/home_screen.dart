@@ -43,7 +43,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             AppButton(label: 'Search cars', icon: Icons.search, onPressed: () => Navigator.pushNamed(context, AppRoutes.browse)),
             const SizedBox(height: AppSpacing.sm),
-            AppButton(label: 'Become an owner', secondary: true, icon: Icons.key_outlined, onPressed: () => Navigator.pushNamed(context, AppRoutes.register)),
+            AppButton(label: 'Become an owner', secondary: true, icon: Icons.key_outlined, onPressed: () => Navigator.pushNamed(context, AppRoutes.register, arguments: true)),
             const SizedBox(height: AppSpacing.lg),
             _FeaturedPreview(),
             const SizedBox(height: AppSpacing.xl),

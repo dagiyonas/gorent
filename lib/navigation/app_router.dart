@@ -13,7 +13,7 @@ import 'app_routes.dart';
 abstract final class AppRouter {
   static Route<void> onGenerateRoute(RouteSettings settings) {
     final Widget page = switch (settings.name) {
-      AppRoutes.home => const HomeScreen(), AppRoutes.login => const LoginScreen(), AppRoutes.register => const RegisterScreen(),
+      AppRoutes.home => const HomeScreen(), AppRoutes.login => const LoginScreen(), AppRoutes.register => RegisterScreen(initialOwner: settings.arguments == true),
       AppRoutes.browse => const BrowseScreen(), AppRoutes.carDetails => const CarDetailsScreen(), AppRoutes.bookingRequest => const BookingRequestScreen(),
       AppRoutes.renterDashboard => const RenterDashboardScreen(), AppRoutes.ownerDashboard => const OwnerDashboardScreen(), AppRoutes.myCars => const MyCarsScreen(), AppRoutes.addCar => const AddCarScreen(),
       AppRoutes.messages => const MessagesInboxScreen(), AppRoutes.conversation => const ConversationScreen(),

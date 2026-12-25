@@ -57,7 +57,8 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
 class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+  const RegisterScreen({super.key, this.initialOwner = false});
+  final bool initialOwner;
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
@@ -72,6 +73,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _loading = false;
   String? _role;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialOwner) _role = 'Owner';
+  }
 
   @override
   void dispose() { _name.dispose(); _email.dispose(); _password.dispose(); _confirm.dispose(); super.dispose(); }
