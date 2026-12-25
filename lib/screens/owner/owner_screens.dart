@@ -1,0 +1,9 @@
+import 'package:flutter/material.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_shell.dart';
+import '../../navigation/app_routes.dart';
+
+class OwnerDashboardScreen extends StatelessWidget { const OwnerDashboardScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: const GoRentAppBar(title: 'Owner dashboard'), body: PageContainer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Manage your listings and booking requests.'), const SizedBox(height: AppSpacing.lg), const AppCard(child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [Column(children: [Text('2', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)), Text('Active cars')]), Column(children: [Text('0', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)), Text('Requests')])])), const SizedBox(height: AppSpacing.lg), AppButton(label: 'Manage my cars', onPressed: () => Navigator.pushNamed(context, AppRoutes.myCars))]))); }
+class MyCarsScreen extends StatelessWidget { const MyCarsScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: const GoRentAppBar(title: 'My cars'), body: PageContainer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Your published and draft vehicle listings.'), const SizedBox(height: AppSpacing.lg), const AppCard(child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.directions_car), title: const Text('Tesla Model 3'), subtitle: const Text('Active • \$74/day'), trailing: const Icon(Icons.chevron_right))), const SizedBox(height: AppSpacing.lg), AppButton(label: 'Add a car', icon: Icons.add, onPressed: () => Navigator.pushNamed(context, AppRoutes.addCar))]))); }
