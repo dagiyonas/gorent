@@ -1,0 +1,7 @@
+import 'package:flutter/material.dart';
+import '../constants/app_spacing.dart';
+import 'app_button.dart';
+
+class LoadingState extends StatelessWidget { const LoadingState({super.key, this.label = 'Loading...'}); final String label; @override Widget build(BuildContext context) => Center(child: Column(mainAxisSize: MainAxisSize.min, children: [const CircularProgressIndicator(), const SizedBox(height: AppSpacing.md), Text(label)])); }
+class EmptyState extends StatelessWidget { const EmptyState({super.key, required this.title, required this.message, this.actionLabel, this.onAction}); final String title; final String message; final String? actionLabel; final VoidCallback? onAction; @override Widget build(BuildContext context) => Center(child: Padding(padding: const EdgeInsets.all(AppSpacing.xl), child: Column(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.inbox_outlined, size: 48), const SizedBox(height: AppSpacing.md), Text(title, style: Theme.of(context).textTheme.titleLarge), const SizedBox(height: AppSpacing.sm), Text(message, textAlign: TextAlign.center), if (actionLabel != null) ...[const SizedBox(height: AppSpacing.md), AppButton(label: actionLabel!, onPressed: onAction)]]))); }
+class ErrorState extends StatelessWidget { const ErrorState({super.key, this.onRetry}); final VoidCallback? onRetry; @override Widget build(BuildContext context) => EmptyState(title: 'Something went wrong', message: 'Please try again in a moment.', actionLabel: 'Try again', onAction: onRetry); }
