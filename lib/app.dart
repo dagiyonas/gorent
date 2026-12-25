@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/theme/app_theme.dart';
 import 'navigation/app_router.dart';
+import 'navigation/app_routes.dart';
 
 class GoRentApp extends StatelessWidget {
   const GoRentApp({super.key});
