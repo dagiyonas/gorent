@@ -1,0 +1,10 @@
+import 'package:flutter/material.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_shell.dart';
+import '../../navigation/app_routes.dart';
+
+class CarDetailsScreen extends StatelessWidget { const CarDetailsScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: const GoRentAppBar(title: 'Tesla Model 3'), body: PageContainer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Container(height: 190, width: double.infinity, decoration: BoxDecoration(color: Theme.of(context).colorScheme.primaryContainer, borderRadius: BorderRadius.circular(16)), child: const Icon(Icons.directions_car, size: 84)), const SizedBox(height: AppSpacing.lg), Text('Tesla Model 3', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)), const SizedBox(height: AppSpacing.xs), const Text('Downtown • Electric • 5 seats'), const SizedBox(height: AppSpacing.md), const AppCard(child: Text('\$74/day\nIncludes 150 miles per day and standard insurance.', style: TextStyle(height: 1.6))), const SizedBox(height: AppSpacing.lg), AppButton(label: 'Request to book', onPressed: () => Navigator.pushNamed(context, AppRoutes.bookingRequest)), const SizedBox(height: AppSpacing.sm), AppButton(label: 'Message owner', secondary: true, onPressed: () => Navigator.pushNamed(context, AppRoutes.conversation))]))); }
+
+class AddCarScreen extends StatelessWidget { const AddCarScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: const GoRentAppBar(title: 'Add a car'), body: PageContainer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('Create a temporary sample listing. Publishing is not connected yet.'), const SizedBox(height: AppSpacing.lg), const TextField(decoration: InputDecoration(labelText: 'Vehicle name')), const SizedBox(height: AppSpacing.md), const TextField(decoration: InputDecoration(labelText: 'Daily price')), const SizedBox(height: AppSpacing.lg), const AppButton(label: 'Save draft')]))); }

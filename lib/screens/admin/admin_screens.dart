@@ -1,0 +1,10 @@
+import 'package:flutter/material.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_card.dart';
+import '../../core/widgets/app_shell.dart';
+import '../../core/widgets/app_text_field.dart';
+import '../../navigation/app_routes.dart';
+
+class AdminLoginScreen extends StatelessWidget { const AdminLoginScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: const GoRentAppBar(title: 'Admin access'), body: PageContainer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Administrator sign in', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)), const SizedBox(height: AppSpacing.sm), const Text('This is a UI-only preview; no credentials are checked.'), const SizedBox(height: AppSpacing.lg), const AppTextField(label: 'Admin email'), const SizedBox(height: AppSpacing.md), const AppTextField(label: 'Password', obscureText: true), const SizedBox(height: AppSpacing.lg), AppButton(label: 'Open dashboard', onPressed: () => Navigator.pushReplacementNamed(context, AppRoutes.adminDashboard))]))); }
+class AdminDashboardScreen extends StatelessWidget { const AdminDashboardScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: const GoRentAppBar(title: 'Admin dashboard'), body: PageContainer(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [const Text('A UI preview of marketplace oversight.'), const SizedBox(height: AppSpacing.lg), Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.sm, children: const [SizedBox(width: 150, child: AppCard(child: Text('12\nUsers'))), SizedBox(width: 150, child: AppCard(child: Text('8\nActive cars'))), SizedBox(width: 150, child: AppCard(child: Text('3\nPending items')))]), const SizedBox(height: AppSpacing.lg), const AppCard(child: ListTile(contentPadding: EdgeInsets.zero, title: Text('Pending approvals'), subtitle: Text('Listings and documents would be reviewed here.')))]))); }
