@@ -50,8 +50,8 @@ class _LoginScreenState extends State<LoginScreen> {
       if (_error != null) _AuthError(message: _error!),
       AppButton(label: 'Login', onPressed: _loading ? null : _submit),
       const SizedBox(height: AppSpacing.md),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.register), child: const Text('New to GoRent? Create an account'))),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.home), child: const Text('Back to home'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushReplacementNamed(context, AppRoutes.register), child: const Text('New to GoRent? Create an account'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false), child: const Text('Back to home'))),
     ]))),
   );
 }
@@ -120,8 +120,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       if (_error != null) _AuthError(message: _error!),
       AppButton(label: 'Register', onPressed: _loading ? null : _submit),
       const SizedBox(height: AppSpacing.md),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.login), child: const Text('Already have an account? Login'))),
-      Center(child: TextButton(onPressed: () => Navigator.pushNamed(context, AppRoutes.home), child: const Text('Back to home'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushReplacementNamed(context, AppRoutes.login), child: const Text('Already have an account? Login'))),
+      Center(child: TextButton(onPressed: () => Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (route) => false), child: const Text('Back to home'))),
     ]))),
   );
 }
